@@ -1,0 +1,1285 @@
+<!doctype html><html lang="ru"><head><meta charset=utf8><title>Словарный спринт: игра для изучения английских слов</title><meta name="description" content="Бесплатная игра: учите английские слова раундами на время, с уроками, уровнями и повторением ошибок."><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
+<script>
+// Вставьте сюда значения из Firebase: Project settings → Your apps → Web app
+window.FIREBASE_CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+</script>
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAC9klEQVR4nO3cUa7URhRFUb+I+ZIJ5IdMIDNOPpBaSBCexCb4uLLWCKqut2Wry+q369PHC37Ub3cvgGcTEImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIi+XD3At7x9x9/3b2Em739+fvdS/iet+vTx7vX8K/U8zKb0WhA0vnaZkPegR5j86ZaDGhzUgsGJzMX0OCMpqzNZy4gnkVAJAIiERCJgEgERDIX0ObvrTvW5jMXEM+yGNDaTbZjcDKLAV2Tk7rd5kxGA7pW53WX2WmMfs7xsnb08+vNpvPZekCM232E8QgCIhEQiYBIBEQiIBIBkQiIREAkAiIREIl/5/gPjZ+D/hTTh6mPrufl7IxGAzojnZeDG/IO9Cscdj98aTGgI8d95KauwYBOHfR16NbmAuJZBEQiIBIBkQiIREAkAiKZC+jgX/2P3NpcQDzLYkBH3qlHburaDOg6btyHbedLowFdBw39mI180+j3QC+PPoA8O53P1gNi3O4jjEcQEImASAREIiASAZEIiERAJAIiERCJgEj8vcu3/R/OQX+K6cPU24/iZfSu0YBuT+dFQ9/nHegdOylvWgxo7ZqtrWfKXECbV2tzVQvmAuJZBEQiIBIBkQiIREAkcwFt/vK7uaoFcwHxLIsBrd3ua+uZshjQtXTNdlayaTSga+PKLaxh3OjnHC8+KBu3HhDjdh9hPIKASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiOQfGUZnS8zJHyoAAAAASUVORK5CYII="><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAC9klEQVR4nO3cUa7URhRFUb+I+ZIJ5IdMIDNOPpBaSBCexCb4uLLWCKqut2Wry+q369PHC37Ub3cvgGcTEImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIi+XD3At7x9x9/3b2Em739+fvdS/iet+vTx7vX8K/U8zKb0WhA0vnaZkPegR5j86ZaDGhzUgsGJzMX0OCMpqzNZy4gnkVAJAIiERCJgEgERDIX0ObvrTvW5jMXEM+yGNDaTbZjcDKLAV2Tk7rd5kxGA7pW53WX2WmMfs7xsnb08+vNpvPZekCM232E8QgCIhEQiYBIBEQiIBIBkQiIREAkAiIREIl/5/gPjZ+D/hTTh6mPrufl7IxGAzojnZeDG/IO9Cscdj98aTGgI8d95KauwYBOHfR16NbmAuJZBEQiIBIBkQiIREAkAiKZC+jgX/2P3NpcQDzLYkBH3qlHburaDOg6btyHbedLowFdBw39mI180+j3QC+PPoA8O53P1gNi3O4jjEcQEImASAREIiASAZEIiERAJAIiERCJgEj8vcu3/R/OQX+K6cPU24/iZfSu0YBuT+dFQ9/nHegdOylvWgxo7ZqtrWfKXECbV2tzVQvmAuJZBEQiIBIBkQiIREAkcwFt/vK7uaoFcwHxLIsBrd3ua+uZshjQtXTNdlayaTSga+PKLaxh3OjnHC8+KBu3HhDjdh9hPIKASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiERAJAIiERCJgEgERCIgEgGRCIhEQCQCIhEQiYBIBEQiIBIBkQiIREAkAiIREImASAREIiASAZEIiOQfGUZnS8zJHyoAAAAASUVORK5CYII="><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#00826f"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<style>
+/* Layout: one column game. Home (level, settings, start, side panels) -> round (timer bar, big word, four tiles) -> result (score, mistakes, Claude review). */
+:root {
+  --bg: #eceffa;
+  --surface: #ffffff;
+  --surface-2: #e3e7f7;
+  --fg: #121634;
+  --muted: #565d85;
+  --line: #d2d8ee;
+  --accent: #3a3df0;
+  --accent-fg: #ffffff;
+  --accent-soft: #dfe1ff;
+  --good: #11773f;
+  --good-soft: #d4f1e0;
+  --bad: #b8322c;
+  --bad-soft: #fbdcd9;
+  --gold: #7a5600;
+  --gold-soft: #ffe9a8;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-head: "Unbounded", "Inter", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1027; --surface: #161a3a; --surface-2: #20255a; --fg: #eceeff; --muted: #9aa1cc; --line: #2b3163;
+    --accent: #7f89ff; --accent-fg: #0a0d2b; --accent-soft: #252b66; --good: #55d48e; --good-soft: #15402d;
+    --bad: #ff8079; --bad-soft: #4a2220; --gold: #ffd35a; --gold-soft: #4a3a0d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1027; --surface: #161a3a; --surface-2: #20255a; --fg: #eceeff; --muted: #9aa1cc; --line: #2b3163;
+  --accent: #7f89ff; --accent-fg: #0a0d2b; --accent-soft: #252b66; --good: #55d48e; --good-soft: #15402d;
+  --bad: #ff8079; --bad-soft: #4a2220; --gold: #ffd35a; --gold-soft: #4a3a0d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5;
+  padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1, h2, h3 { font-family: var(--font-head); margin: 0; text-wrap: balance; font-weight: 600; }
+h1 { font-size: 1.5rem; line-height: 1.2; }
+h2 { font-size: 1rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .55; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.lvl { min-width: 190px; flex: 1; max-width: 280px; }
+.lvl-row { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lvl-row b { color: var(--fg); }
+.bar { height: 8px; border-radius: 4px; background: var(--surface-2); margin-top: 6px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .3s ease; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 0.85rem; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+.btn { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 10px; padding: 13px 22px; font-weight: 600; }
+.btn.big { font-family: var(--font-head); font-size: 1rem; padding: 16px 22px; width: 100%; }
+.btn.ghost { background: none; color: var(--fg); border: 1px solid var(--line); }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.stat .v { font-family: var(--font-head); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: 0.75rem; color: var(--muted); }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.panels .card { align-self: start; }
+.row { display: flex; gap: 8px; }
+input[type="text"] { flex: 1; min-width: 0; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+.hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
+.err { color: var(--bad); font-size: 0.85rem; margin: 0; }
+.lb { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lb li { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.lb li.me { background: var(--accent-soft); }
+.lb .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb .rk { color: var(--muted); font-family: var(--font-head); font-size: 0.8rem; }
+.lb .sc { font-weight: 600; }
+
+/* round */
+.hud { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.hud .pill { background: var(--surface-2); border-radius: 999px; padding: 3px 12px; font-size: 0.85rem; }
+.hud .pill.streak { background: var(--gold-soft); color: var(--gold); font-weight: 600; }
+.timer { height: 10px; border-radius: 5px; background: var(--surface-2); overflow: hidden; }
+.timer > i { display: block; height: 100%; width: 100%; background: var(--accent); }
+.timer.low > i { background: var(--bad); }
+.prompt { text-align: center; padding: 18px 8px 6px; }
+.prompt .dir { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.prompt .word { font-family: var(--font-head); font-size: 2.2rem; line-height: 1.2; margin-top: 8px; overflow-wrap: anywhere; }
+.opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.opt { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface); border: 2px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; font-size: 1rem; }
+.opt .k { flex: none; width: 24px; height: 24px; border-radius: 6px; background: var(--surface-2); color: var(--muted); display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; }
+.opt .t { overflow-wrap: anywhere; min-width: 0; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.ok { border-color: var(--good); background: var(--good-soft); }
+.opt.no { border-color: var(--bad); background: var(--bad-soft); }
+.opt:disabled { opacity: 1; cursor: default; }
+.fb { min-height: 1.6em; margin: 0; font-weight: 600; }
+.fb.ok { color: var(--good); } .fb.no { color: var(--bad); }
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+/* result */
+.big { font-family: var(--font-head); font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.mist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.mist li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 12px; border-radius: 8px; background: var(--surface-2); }
+.mist li span:first-child { font-weight: 600; overflow-wrap: anywhere; }
+.mist li span:last-child { color: var(--muted); text-align: right; overflow-wrap: anywhere; }
+.explain { white-space: pre-wrap; background: var(--surface-2); border-radius: 10px; padding: 12px 14px; margin: 0; overflow-wrap: anywhere; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { display: inline-block; background: var(--gold-soft); color: var(--gold); border-radius: 999px; padding: 2px 12px; font-size: 0.8rem; font-weight: 600; }
+.credit { text-align: center; color: var(--muted); font-size: 0.85rem; padding-top: 8px; }
+@media (max-width: 480px) {
+  h1 { font-size: 1.25rem; }
+  .opts { grid-template-columns: minmax(0, 1fr); }
+  .prompt .word { font-size: 1.8rem; }
+  .big { font-size: 2.4rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* ---- Modern restyle: soft glass cards, teal-mint accent, pill controls ---- */
+:root {
+  --bg: #f3f7f6; --surface: #ffffff; --surface-2: #e6efed; --fg: #0d1b1a; --muted: #52665f; --line: rgba(13,27,26,.10);
+  --accent: #00826f; --accent-2: #14a88f; --accent-fg: #ffffff; --accent-soft: #d6f1ea;
+  --glass: rgba(255,255,255,.78); --glow1: rgba(60,220,180,.28); --glow2: rgba(90,170,255,.20);
+  --shadow: 0 1px 2px rgba(13,27,26,.05), 0 18px 40px -22px rgba(13,27,26,.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #091210; --surface: #112320; --surface-2: #1a322d; --fg: #e8f6f2; --muted: #93b0a8; --line: rgba(232,246,242,.10);
+    --accent: #3ee0b8; --accent-2: #8af2d4; --accent-fg: #03211a; --accent-soft: #15403a;
+    --glass: rgba(17,35,32,.72); --glow1: rgba(62,224,184,.16); --glow2: rgba(80,150,255,.14);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 22px 44px -24px rgba(0,0,0,.7);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #091210; --surface: #112320; --surface-2: #1a322d; --fg: #e8f6f2; --muted: #93b0a8; --line: rgba(232,246,242,.10);
+  --accent: #3ee0b8; --accent-2: #8af2d4; --accent-fg: #03211a; --accent-soft: #15403a;
+  --glass: rgba(17,35,32,.72); --glow1: rgba(62,224,184,.16); --glow2: rgba(80,150,255,.14);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 22px 44px -24px rgba(0,0,0,.7);
+}
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(48rem 26rem at 90% -8%, var(--glow1), transparent 70%), radial-gradient(40rem 24rem at -10% 12%, var(--glow2), transparent 70%);
+  background-repeat: no-repeat;
+}
+h1 { font-size: 1.75rem; letter-spacing: -0.02em; }
+.top { padding-block: 4px 2px; }
+.lvl { background: var(--glass); border: 1px solid var(--line); border-radius: 18px; padding: 10px 14px; box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.card, .panels .card { background: var(--glass); border: 1px solid var(--line); border-radius: 26px; padding: 22px; box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.bar, .timer { border-radius: 999px; }
+.bar { height: 8px; }
+.bar > i, .timer > i { background: linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius: 999px; }
+.timer { height: 12px; }
+.timer.low > i { background: var(--bad); }
+.chip { border-radius: 999px; padding: 8px 16px; background: var(--surface); transition: border-color .15s, transform .15s; }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-fg); border-radius: 999px; padding: 13px 24px; box-shadow: 0 10px 22px -10px var(--accent); transition: transform .15s, box-shadow .15s; }
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 26px -10px var(--accent); }
+.btn.big { border-radius: 22px; font-size: 1.05rem; padding: 18px 22px; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); box-shadow: none; }
+.btn.ghost:hover:not(:disabled) { border-color: var(--accent); box-shadow: none; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px 14px; }
+.stat .v { color: var(--accent); }
+input[type="text"] { background: var(--surface); border-radius: 999px; padding: 10px 16px; }
+input[type="text"]:focus { border-color: var(--accent); }
+.hud .pill { background: var(--surface); border: 1px solid var(--line); padding: 4px 14px; }
+.hud .pill.streak { background: var(--gold-soft); border-color: transparent; }
+.prompt { padding: 26px 8px 10px; }
+.prompt .word { font-size: clamp(2rem, 8vw, 3.2rem); letter-spacing: -0.02em; }
+.opts { gap: 12px; }
+.opt { background: var(--surface); border: 1.5px solid var(--line); border-radius: 20px; padding: 16px; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.opt:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 12px 24px -16px var(--accent); }
+.opt .k { border-radius: 50%; width: 28px; height: 28px; background: var(--surface-2); }
+.opt.ok { border-color: var(--good); background: var(--good-soft); transform: none; box-shadow: none; }
+.opt.no { border-color: var(--bad); background: var(--bad-soft); transform: none; box-shadow: none; }
+.lb li { border-radius: 14px; }
+.lb li.me { background: var(--accent-soft); }
+.mist li { border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.explain { border-radius: 16px; background: var(--surface); border: 1px solid var(--line); }
+.big { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.credit { letter-spacing: 0.04em; }
+/* ---- 3D layer ---- */
+.brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.scene { width: 44px; height: 44px; perspective: 320px; flex: none; }
+.cube { width: 44px; height: 44px; position: relative; transform-style: preserve-3d; transform: rotateX(-24deg) rotateY(35deg); }
+.cube i { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-family: var(--font-head); font-size: 18px; color: var(--accent-fg); background: linear-gradient(135deg, var(--accent), var(--accent-2)); border: 1px solid rgba(255,255,255,.4); }
+.cube i:nth-child(1) { transform: translateZ(22px); }
+.cube i:nth-child(2) { transform: rotateY(180deg) translateZ(22px); }
+.cube i:nth-child(3) { transform: rotateY(90deg) translateZ(22px); }
+.cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(22px); }
+.cube i:nth-child(5) { transform: rotateX(90deg) translateZ(22px); }
+.cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(22px); }
+.opt { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.opt:hover:not(:disabled) { transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-3px); }
+.btn.big { box-shadow: 0 6px 0 rgba(0,0,0,.28), 0 18px 26px -12px var(--accent); transition: transform .12s, box-shadow .12s; }
+.btn.big:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 0 rgba(0,0,0,.28), 0 22px 30px -12px var(--accent); }
+.btn.big:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 rgba(0,0,0,.28), 0 6px 12px -8px var(--accent); }
+.credit { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 14px; }
+.credit .by { text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; }
+.nm3d { display: inline-block; font-family: "Bungee", "Unbounded", system-ui, sans-serif; font-size: 1.8rem; letter-spacing: 0.06em; color: var(--accent); transform: perspective(600px) rotateX(16deg) rotateY(-10deg); transition: transform .3s ease; text-shadow: 1px 1px 0 var(--accent-2), 2px 2px 0 var(--accent-2), 3px 3px 0 var(--accent-2), 4px 4px 0 var(--accent-2), 5px 5px 0 rgba(0,0,0,.22), 8px 10px 16px rgba(0,0,0,.25); }
+.nm3d:hover { transform: perspective(600px) rotateX(4deg) rotateY(10deg) scale(1.05); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes spin3d { from { transform: rotateX(-24deg) rotateY(0deg); } to { transform: rotateX(-24deg) rotateY(360deg); } }
+  @keyframes flipIn { from { opacity: 0; transform: perspective(700px) rotateX(-75deg) translateY(24px); } to { opacity: 1; transform: perspective(700px) rotateX(0deg) translateY(0); } }
+  @keyframes wordIn { from { opacity: 0; transform: perspective(600px) rotateY(-90deg) translateZ(-40px); } to { opacity: 1; transform: perspective(600px) rotateY(0deg) translateZ(0); } }
+  @keyframes shake3d { 0%, 100% { transform: perspective(700px) rotateY(0deg); } 20% { transform: perspective(700px) rotateY(-14deg) translateX(-6px); } 40% { transform: perspective(700px) rotateY(12deg) translateX(6px); } 60% { transform: perspective(700px) rotateY(-8deg) translateX(-4px); } 80% { transform: perspective(700px) rotateY(6deg) translateX(3px); } }
+  @keyframes pop3d { 0% { transform: perspective(700px) scale(1); } 40% { transform: perspective(700px) translateZ(60px) rotateX(-10deg) scale(1.06); } 100% { transform: perspective(700px) scale(1); } }
+  @keyframes rise3d { from { opacity: 0; transform: perspective(900px) rotateX(10deg) translateY(30px); } to { opacity: 1; transform: perspective(900px) rotateX(0deg) translateY(0); } }
+  .cube { animation: spin3d 9s linear infinite; }
+  .opt { animation: flipIn .5s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .opt:nth-child(2) { animation-delay: .07s; } .opt:nth-child(3) { animation-delay: .14s; } .opt:nth-child(4) { animation-delay: .21s; }
+  .prompt.flip .word { animation: wordIn .55s cubic-bezier(.2, .8, .2, 1) backwards; }
+  .opt.no { animation: shake3d .5s ease; }
+  .opt.ok { animation: pop3d .55s ease; }
+  #home:not([hidden]), #play:not([hidden]), #result:not([hidden]) { animation: rise3d .5s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 50% 100%; }
+}
+/* ---- Account gate ---- */
+body:not(.authed) main > :not(#gate):not(.credit) { display: none !important; }
+body.authed #gate { display: none !important; }
+.gate { align-items: center; text-align: center; max-width: 460px; width: 100%; margin: 6vh auto 0; padding: 32px 22px; }
+.gate form { width: 100%; }
+.gate p { margin: 0; }
+.gate-nick { font-family: var(--font-head); font-size: 1.8rem; overflow-wrap: anywhere; color: var(--accent); }
+.acct { display: flex; align-items: center; gap: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gate { animation: rise3d .6s cubic-bezier(.2, .8, .2, 1) backwards; }
+}
+/* ---- Lessons ---- */
+.tabs { display: flex; gap: 4px; align-self: flex-start; background: var(--glass); border: 1px solid var(--line); border-radius: 999px; padding: 4px; box-shadow: var(--shadow); }
+.tab { border: 0; background: none; border-radius: 999px; padding: 9px 24px; font-weight: 600; color: var(--muted); transition: background .15s, color .15s; }
+.tab[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.pill { background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-size: 0.85rem; }
+.lv-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lesson-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.lcard { text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; transition: transform .15s, border-color .15s, box-shadow .15s; }
+.lcard:hover:not(:disabled) { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 14px 26px -18px var(--accent); }
+.lcard:disabled { opacity: .6; }
+.lnum { font-family: var(--font-head); font-size: 0.75rem; color: var(--muted); }
+.ltitle { font-weight: 600; font-size: 1.05rem; }
+.lcard .hint { font-size: 0.8rem; }
+.stars { letter-spacing: 3px; color: var(--gold); font-size: 1.1rem; }
+.stars.xl { font-size: 2rem; letter-spacing: 6px; }
+.wgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+.wcard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.wrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.wen { font-family: var(--font-head); font-size: 1.15rem; overflow-wrap: anywhere; }
+.wru { color: var(--accent); font-weight: 600; }
+.ex { margin-top: 6px; }
+.exru { color: var(--muted); font-size: 0.85rem; }
+.speak { background: var(--surface-2); border: 0; border-radius: 999px; padding: 3px 12px; font-size: 0.75rem; color: var(--muted); }
+.speak:hover { color: var(--fg); }
+.tipbox { background: var(--accent-soft); border-radius: 18px; padding: 14px 16px; }
+.tipbox p, .readbox p { margin: 6px 0 0; }
+.readbox { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.rd-en { font-size: 1.05rem; }
+.prompt .word.sent { font-size: clamp(1.3rem, 5vw, 1.8rem); line-height: 1.35; }
+#lesson h2, #lessons h2 { font-size: 1.25rem; }
+@media (prefers-reduced-motion: no-preference) {
+  #lessons:not([hidden]), #lesson:not([hidden]) { animation: rise3d .5s cubic-bezier(.2, .8, .2, 1) backwards; transform-origin: 50% 100%; }
+}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Unbounded:wght@500;600&family=Bungee&display=swap">
+
+<main>
+  <section id="gate" class="card gate" aria-live="polite"><h2>Загрузка…</h2></section>
+
+  <header class="top">
+    <div class="brand">
+      <div class="scene" aria-hidden="true"><div class="cube"><i>A</i><i>Б</i><i>B</i><i>Я</i><i>W</i><i>Ж</i></div></div>
+      <h1>Словарный спринт</h1>
+    </div>
+    <div class="lvl" id="lvl" aria-live="polite">
+      <div class="lvl-row"><span><b id="lvl-name">Ур. 1</b></span><span id="lvl-xp">0 XP</span></div>
+      <div class="bar"><i id="lvl-bar"></i></div>
+    </div>
+    <div class="acct"><span class="pill" id="acct-name"></span><button class="speak" type="button" id="logout">Выйти</button></div>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Разделы">
+    <button class="tab" type="button" data-tab="home" aria-pressed="true">Игра</button>
+    <button class="tab" type="button" data-tab="lessons" aria-pressed="false">Уроки</button>
+  </nav>
+
+  <!-- HOME -->
+  <section id="home" class="card" aria-label="Начало игры">
+    <div class="group">
+      <span class="label" id="lb-level">Уровень слов</span>
+      <div class="chips" id="level-chips" role="group" aria-labelledby="lb-level"></div>
+    </div>
+    <div class="group">
+      <span class="label" id="lb-dir">Направление</span>
+      <div class="chips" id="dir-chips" role="group" aria-labelledby="lb-dir">
+        <button class="chip" type="button" data-dir="en" aria-pressed="true">Английский → русский</button>
+        <button class="chip" type="button" data-dir="ru" aria-pressed="false">Русский → английский</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="st-learned">0</div><div class="l">выучено слов</div></div>
+      <div class="stat"><div class="v" id="st-rounds">0</div><div class="l">раундов</div></div>
+      <div class="stat"><div class="v" id="st-best">0</div><div class="l">лучший счёт</div></div>
+    </div>
+    <button class="btn big" type="button" id="start" disabled>Начать раунд</button>
+    <p class="hint" id="rules">10 вопросов, 12 секунд на каждый. Чем быстрее ответ и длиннее серия, тем больше очков. Слова с ошибками возвращаются чаще. Клавиши 1–4 выбирают ответ.</p>
+    <p class="err" id="note" hidden></p>
+  </section>
+
+  <div class="panels" id="panels">
+    <section class="card" id="gen-card" aria-labelledby="h-gen" hidden>
+      <h2 id="h-gen">Новые слова от Claude</h2>
+      <p class="hint">Введите тему, и Claude добавит 8 слов в раздел «Мои слова».</p>
+      <form class="row" id="gen-form">
+        <input type="text" id="gen-topic" maxlength="40" placeholder="Например: путешествия" aria-label="Тема для новых слов" autocomplete="off">
+        <button class="btn" type="submit" id="gen-btn">Добавить</button>
+      </form>
+      <p class="hint" id="gen-status" aria-live="polite"></p>
+    </section>
+    <section class="card" id="lb-card" aria-labelledby="h-lb" hidden>
+      <h2 id="h-lb">Рейтинг игроков</h2>
+      <ol class="lb" id="lb"></ol>
+      <p class="hint">В рейтинге видны ваш ник и лучший счёт.</p>
+    </section>
+    <section class="card" id="dl-card" aria-labelledby="h-dl" hidden>
+      <h2 id="h-dl">Мои слова</h2>
+      <p class="hint">Выгрузите все слова с вашей статистикой в файл CSV. Он открывается в Excel и подходит для импорта в карточки.</p>
+      <button class="btn ghost" type="button" id="dl-btn">Скачать CSV</button>
+      <p class="hint" id="dl-status"></p>
+    </section>
+  </div>
+
+  <!-- PLAY -->
+  <section id="play" class="card" aria-label="Раунд" hidden>
+    <div class="hud">
+      <span class="pill" id="h-n">1 / 10</span>
+      <span class="pill streak" id="h-streak" hidden>серия ×0</span>
+      <span class="pill" id="h-score">0 очков</span>
+    </div>
+    <div class="timer" id="timer"><i id="timer-bar"></i></div>
+    <div class="prompt"><div class="dir" id="q-dir"></div><div class="word" id="q-word"></div></div>
+    <div class="opts" id="opts"></div>
+    <p class="fb" id="fb" aria-live="assertive"></p>
+    <div class="foot">
+      <button class="btn ghost" type="button" id="quit">Выйти</button>
+      <button class="btn" type="button" id="next" hidden>Дальше</button>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="result" class="card" aria-label="Итоги раунда" hidden>
+    <div><span class="tag" id="r-record" hidden>Новый рекорд</span></div>
+    <div class="big" id="r-score">0</div>
+    <p class="hint" id="r-sub"></p>
+    <div id="r-mist-wrap">
+      <div class="label">Слова для повторения</div>
+      <ul class="mist" id="r-mist"></ul>
+    </div>
+    <p class="hint" id="r-explain-status" aria-live="polite"></p>
+    <pre class="explain" id="r-explain" hidden></pre>
+    <div class="actions">
+      <button class="btn" type="button" id="again">Ещё раунд</button>
+      <button class="btn ghost" type="button" id="explain-btn" hidden>Разобрать ошибки с Claude</button>
+      <button class="btn ghost" type="button" id="stop-btn" hidden>Остановить</button>
+      <button class="btn ghost" type="button" id="home-btn">В меню</button>
+    </div>
+  </section>
+  <!-- LESSONS -->
+  <section id="lessons" class="card" aria-label="Уроки" hidden></section>
+  <section id="lesson" class="card" aria-label="Урок" hidden></section>
+
+  <footer class="credit"><span class="by">Создатель</span><span class="nm3d">Ermatov.B</span></footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  // ---------- words ----------
+  var RAW = [
+    ["apple","яблоко",0],["house","дом",0],["water","вода",0],["friend","друг",0],["book","книга",0],
+    ["bread","хлеб",0],["window","окно",0],["street","улица",0],["morning","утро",0],["bridge","мост",0],
+    ["kitchen","кухня",0],["winter","зима",0],["city","город",0],["door","дверь",0],["mountain","гора",0],
+    ["sister","сестра",0],["market","рынок",0],["cheap","дешёвый",0],["early","рано",0],["holiday","праздник",0],
+    ["neighbour","сосед",1],["journey","путешествие",1],["weather","погода",1],["borrow","одолжить",1],["improve","улучшать",1],
+    ["ticket","билет",1],["argue","спорить",1],["receipt","чек",1],["crowd","толпа",1],["enough","достаточно",1],
+    ["honest","честный",1],["delay","задержка",1],["invite","приглашать",1],["luggage","багаж",1],["noisy","шумный",1],
+    ["recipe","рецепт",1],["reward","награда",1],["tired","уставший",1],["ordinary","обычный",1],["escape","сбежать",1],
+    ["reluctant","неохотный",2],["achieve","достигать",2],["ambiguous","двусмысленный",2],["consequence","последствие",2],["deliberate","намеренный",2],
+    ["essential","необходимый",2],["generous","щедрый",2],["inevitable","неизбежный",2],["obstacle","препятствие",2],["persuade","убеждать",2],
+    ["reliable","надёжный",2],["scarce","дефицитный",2],["temporary","временный",2],["vulnerable","уязвимый",2],["withdraw","отзывать",2],
+    ["ancient","древний",2],["wisdom","мудрость",2],["struggle","бороться",2],["distinct","отчётливый",2],["reveal","раскрывать",2]
+  ];
+  var BASE = RAW.map(function (w) { return { en: w[0], ru: w[1], lvl: w[2] }; });
+  // Lessons: lvl 0..2 matches LEVEL_NAMES. Each word has an example sentence that contains the word itself.
+  var LESSONS = [
+    { id: "l1", lvl: 0, title: "Семья и дом", sub: "Кто есть кто и где что находится",
+      intro: "Первые слова для разговора о себе. Научитесь называть членов семьи и места в доме.",
+      words: [
+        { en: "mother", ru: "мама", ex: "My mother cooks dinner every day.", exru: "Моя мама готовит ужин каждый день." },
+        { en: "father", ru: "папа", ex: "His father works at a bank.", exru: "Его отец работает в банке." },
+        { en: "brother", ru: "брат", ex: "I have one older brother.", exru: "У меня один старший брат." },
+        { en: "grandmother", ru: "бабушка", ex: "My grandmother lives in the village.", exru: "Моя бабушка живёт в деревне." },
+        { en: "room", ru: "комната", ex: "This room is very small.", exru: "Эта комната очень маленькая." },
+        { en: "garden", ru: "сад", ex: "We have a big garden behind the house.", exru: "За домом у нас большой сад." }
+      ],
+      tip: "Притяжательные местоимения: my — мой, your — твой, his — его, her — её, our — наш. Они стоят перед существительным: my mother, his brother, our garden. Артикль рядом с ними не нужен.",
+      read: { en: "My mother and father are in the garden. My brother is in his room.", ru: "Моя мама и папа в саду. Мой брат в своей комнате." } },
+    { id: "l2", lvl: 0, title: "Еда и напитки", sub: "Что мы едим и пьём каждый день",
+      intro: "Слова для кафе, магазина и домашней кухни. Заодно разберёмся, где нужен артикль.",
+      words: [
+        { en: "milk", ru: "молоко", ex: "I drink milk in the morning.", exru: "Я пью молоко по утрам." },
+        { en: "cheese", ru: "сыр", ex: "She puts cheese on the bread.", exru: "Она кладёт сыр на хлеб." },
+        { en: "soup", ru: "суп", ex: "The soup is very hot.", exru: "Суп очень горячий." },
+        { en: "rice", ru: "рис", ex: "We eat rice with chicken.", exru: "Мы едим рис с курицей." },
+        { en: "coffee", ru: "кофе", ex: "He doesn't like coffee.", exru: "Он не любит кофе." },
+        { en: "vegetable", ru: "овощ", ex: "A tomato is a vegetable, not a fruit.", exru: "Помидор — это овощ, а не фрукт." }
+      ],
+      tip: "Исчисляемые слова можно посчитать: a vegetable, two apples. Неисчисляемые нельзя: milk, rice, cheese, coffee. Перед ними ставят some или any: I want some water. Do you have any milk?",
+      read: { en: "For breakfast I eat rice and cheese. I drink coffee or milk. Soup is for lunch.", ru: "На завтрак я ем рис и сыр. Я пью кофе или молоко. Суп на обед." } },
+    { id: "l3", lvl: 0, title: "Дни и время", sub: "Когда это было и когда будет",
+      intro: "Учимся говорить, когда что-то происходит: сегодня, вчера, завтра, на этой неделе.",
+      words: [
+        { en: "weekend", ru: "выходные", ex: "We usually rest on the weekend.", exru: "Мы обычно отдыхаем в выходные." },
+        { en: "week", ru: "неделя", ex: "There are seven days in a week.", exru: "В неделе семь дней." },
+        { en: "month", ru: "месяц", ex: "My birthday is next month.", exru: "Мой день рождения в следующем месяце." },
+        { en: "today", ru: "сегодня", ex: "It is very cold today.", exru: "Сегодня очень холодно." },
+        { en: "tomorrow", ru: "завтра", ex: "I will call you tomorrow.", exru: "Я позвоню тебе завтра." },
+        { en: "yesterday", ru: "вчера", ex: "I saw him yesterday.", exru: "Я видел его вчера." }
+      ],
+      tip: "Предлоги времени: on Monday (день), in the morning / in May (часть суток, месяц), at 5 o'clock (точное время). Слово yesterday требует прошедшего времени: I worked yesterday. Со словом tomorrow говорят о будущем: I will work tomorrow.",
+      read: { en: "Today is a good day. Yesterday it rained, and tomorrow will be warm. This week is busy, but next month I rest.", ru: "Сегодня хороший день. Вчера шёл дождь, а завтра будет тепло. Эта неделя занята, но в следующем месяце я отдыхаю." } },
+    { id: "l4", lvl: 1, title: "Путешествия", sub: "В аэропорту, в отеле, в новой стране",
+      intro: "Всё, что пригодится в поездке: документы, бронь, места, которые вы хотите увидеть.",
+      words: [
+        { en: "passport", ru: "паспорт", ex: "Don't forget your passport at home.", exru: "Не забудь паспорт дома." },
+        { en: "airport", ru: "аэропорт", ex: "The airport is far from the city centre.", exru: "Аэропорт далеко от центра города." },
+        { en: "reservation", ru: "бронь", ex: "I made a reservation for two people.", exru: "Я сделал бронь на двоих." },
+        { en: "tourist", ru: "турист", ex: "Every tourist wants to see the old town.", exru: "Каждый турист хочет увидеть старый город." },
+        { en: "souvenir", ru: "сувенир", ex: "She bought a small souvenir for her mother.", exru: "Она купила маленький сувенир для мамы." },
+        { en: "destination", ru: "пункт назначения", ex: "Our final destination is Bukhara.", exru: "Наш конечный пункт назначения — Бухара." }
+      ],
+      tip: "Планы выражают конструкцией be going to: I am going to visit Samarkand. Вежливый вопрос звучит так: Could you tell me where the airport is? После where порядок слов прямой: where the airport is, а не where is the airport.",
+      read: { en: "The tourist has a passport and a reservation. At the airport she buys a souvenir. Her destination is Samarkand.", ru: "У туристки есть паспорт и бронь. В аэропорту она покупает сувенир. Её пункт назначения — Самарканд." } },
+    { id: "l5", lvl: 1, title: "Работа и учёба", sub: "Совещания, сроки, опыт",
+      intro: "Лексика для офиса и учёбы. Она нужна для резюме, собеседования и деловой переписки.",
+      words: [
+        { en: "colleague", ru: "коллега", ex: "My colleague helped me with the report.", exru: "Мой коллега помог мне с отчётом." },
+        { en: "deadline", ru: "срок сдачи", ex: "The deadline for the project is Friday.", exru: "Срок сдачи проекта — пятница." },
+        { en: "meeting", ru: "совещание", ex: "We have a meeting at ten o'clock.", exru: "У нас совещание в десять часов." },
+        { en: "salary", ru: "зарплата", ex: "He gets his salary at the end of the month.", exru: "Он получает зарплату в конце месяца." },
+        { en: "experience", ru: "опыт", ex: "She has a lot of experience in teaching.", exru: "У неё большой опыт преподавания." },
+        { en: "schedule", ru: "расписание", ex: "My schedule is full this week.", exru: "Моё расписание на этой неделе занято." }
+      ],
+      tip: "Present Perfect: have / has + третья форма глагола. Он говорит об опыте и результате: I have worked here for two years. She has finished the report. Частые слова: already, yet, ever, never.",
+      read: { en: "My colleague has a lot of experience. We have a meeting today, and the deadline is tomorrow. My schedule is full, but the salary is good.", ru: "У моего коллеги большой опыт. Сегодня у нас совещание, а срок сдачи завтра. Моё расписание занято, но зарплата хорошая." } },
+    { id: "l6", lvl: 1, title: "Здоровье и спорт", sub: "У врача и в спортзале",
+      intro: "Как рассказать врачу, что болит, и как говорить о здоровом образе жизни.",
+      words: [
+        { en: "headache", ru: "головная боль", ex: "I have a terrible headache today.", exru: "Сегодня у меня ужасно болит голова." },
+        { en: "medicine", ru: "лекарство", ex: "Take this medicine twice a day.", exru: "Принимайте это лекарство два раза в день." },
+        { en: "exercise", ru: "физические упражнения", ex: "Regular exercise keeps you strong.", exru: "Регулярные упражнения делают вас сильным." },
+        { en: "healthy", ru: "здоровый", ex: "A healthy breakfast gives you energy.", exru: "Здоровый завтрак даёт вам энергию." },
+        { en: "injury", ru: "травма", ex: "The player missed the match because of an injury.", exru: "Игрок пропустил матч из-за травмы." },
+        { en: "appointment", ru: "приём у врача", ex: "I have an appointment with the doctor at three.", exru: "У меня приём у врача в три часа." }
+      ],
+      tip: "Советы даём с помощью should: You should rest. You shouldn't eat so much sugar. Для боли используют have a + название: I have a headache, I have a cold. Глагол после should стоит без to.",
+      read: { en: "I have a headache, so I have an appointment with a doctor. He says regular exercise is good for a healthy life. After an injury, rest and take your medicine.", ru: "У меня болит голова, поэтому я записан к врачу. Он говорит, что регулярные упражнения полезны для здоровой жизни. После травмы отдыхайте и принимайте лекарство." } },
+    { id: "l7", lvl: 2, title: "Мнения и аргументы", sub: "Как спорить и убеждать",
+      intro: "Лексика для обсуждений, эссе и экзаменов. Она помогает ясно выразить свою позицию.",
+      words: [
+        { en: "opinion", ru: "мнение", ex: "In my opinion, the plan is too risky.", exru: "На мой взгляд, этот план слишком рискованный." },
+        { en: "evidence", ru: "доказательство", ex: "There is no evidence that he was there.", exru: "Нет доказательств, что он был там." },
+        { en: "assume", ru: "предполагать", ex: "Don't assume that everyone agrees with you.", exru: "Не думай, что все с тобой согласны." },
+        { en: "conclude", ru: "делать вывод", ex: "We can conclude that the method works.", exru: "Мы можем сделать вывод, что метод работает." },
+        { en: "oppose", ru: "выступать против", ex: "Many people oppose the new law.", exru: "Многие выступают против нового закона." },
+        { en: "debate", ru: "дискуссия", ex: "The debate lasted for two hours.", exru: "Дискуссия длилась два часа." }
+      ],
+      tip: "Вводные фразы делают речь связной: In my opinion, … / On the one hand, … on the other hand, … / However, … Для уступки: although (хотя) и despite (несмотря на). Although he was tired, he finished the work. Despite the rain, we went out.",
+      read: { en: "In my opinion, we should not assume anything. A good debate needs evidence. Some people oppose the idea, but we can conclude that it works.", ru: "На мой взгляд, ничего не следует предполагать. Хорошей дискуссии нужны доказательства. Некоторые против идеи, но мы можем сделать вывод, что она работает." } },
+    { id: "l8", lvl: 2, title: "Бизнес и экономика", sub: "Деньги, спрос и переговоры",
+      intro: "Слова для деловых текстов и переговоров, которые встречаются в новостях и на экзаменах.",
+      words: [
+        { en: "profit", ru: "прибыль", ex: "The company made a big profit last year.", exru: "В прошлом году компания получила большую прибыль." },
+        { en: "invest", ru: "инвестировать", ex: "They decided to invest in new technology.", exru: "Они решили вложить деньги в новые технологии." },
+        { en: "demand", ru: "спрос", ex: "The demand for electric cars is growing.", exru: "Спрос на электромобили растёт." },
+        { en: "budget", ru: "бюджет", ex: "We must stay within the budget.", exru: "Мы должны уложиться в бюджет." },
+        { en: "negotiate", ru: "вести переговоры", ex: "She will negotiate the price with the supplier.", exru: "Она будет обсуждать цену с поставщиком." },
+        { en: "competitor", ru: "конкурент", ex: "Our main competitor lowered its prices.", exru: "Наш главный конкурент снизил цены." }
+      ],
+      tip: "Условные предложения. Реальное условие: If prices rise, demand will fall (If + Present, will + глагол). Маловероятное условие: If we had a bigger budget, we would hire more people (If + Past Simple, would + глагол).",
+      read: { en: "The company wants to invest in a new project. The budget is small, and the demand is high. Our competitor makes a profit, so we must negotiate.", ru: "Компания хочет вложиться в новый проект. Бюджет небольшой, а спрос высокий. Наш конкурент получает прибыль, поэтому нам нужно вести переговоры." } },
+    { id: "l9", lvl: 2, title: "Наука и технологии", sub: "Открытия и изобретения",
+      intro: "Лексика для научных статей и новостей о технологиях. Плюс пассивный залог, который там везде.",
+      words: [
+        { en: "research", ru: "исследование", ex: "The research took five years to complete.", exru: "Исследование заняло пять лет." },
+        { en: "develop", ru: "разрабатывать", ex: "Engineers develop new materials every year.", exru: "Инженеры каждый год разрабатывают новые материалы." },
+        { en: "device", ru: "устройство", ex: "This device measures your heart rate.", exru: "Это устройство измеряет ваш пульс." },
+        { en: "breakthrough", ru: "прорыв", ex: "Scientists announced a major breakthrough.", exru: "Учёные объявили о крупном прорыве." },
+        { en: "data", ru: "данные", ex: "We need more data before we decide.", exru: "Нам нужно больше данных, прежде чем мы решим." },
+        { en: "sustainable", ru: "устойчивый", ex: "Sustainable energy protects the environment.", exru: "Устойчивая энергетика защищает окружающую среду." }
+      ],
+      tip: "Пассивный залог: be + третья форма глагола. The device was invented in 1990. New data is collected every day. Его используют, когда важен результат, а не тот, кто действовал. Исполнителя можно добавить через by: The device was invented by a student.",
+      read: { en: "New research gives us data. Engineers develop a device with sustainable energy. This breakthrough changes many lives.", ru: "Новое исследование даёт нам данные. Инженеры разрабатывают устройство на устойчивой энергии. Этот прорыв меняет многие жизни." } }
+  ];
+  var LESSON_WORDS = [];
+  LESSONS.forEach(function (l) { l.words.forEach(function (w) { LESSON_WORDS.push({ en: w.en, ru: w.ru, lvl: l.lvl }); }); });
+  var LEVEL_NAMES = ["Начальный", "Средний", "Продвинутый"];
+  var RANKS = ["Новичок", "Ученик", "Знаток", "Эрудит", "Мастер", "Полиглот"];
+  var TOTAL_MS = 12000, ROUND_LEN = 10, XP_PER_LEVEL = 250, LS_KEY = "vocab-sprint-v1";
+
+  // ---------- state ----------
+  var profile = defaults();
+  var mode = "loading";            // loading | db | local
+  var ready = false;
+  var sel = "0";
+  var screen = "home";
+  var R = null;                    // current round
+  var uid = null, dbRef = null, userNs = null, sampleFn = null, dlNs = null;
+  var profQueue = Promise.resolve();
+  var lbToken = 0, lbWrite = true;
+  var explainCtl = null;
+  var lastResult = null;
+
+  function defaults() { return { xp: 0, rounds: 0, best: 0, stats: {}, custom: [], dir: "en", lessons: {}, nick: "" }; }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function wkey(en) { return en.toLowerCase().replace(/[^a-z0-9]+/g, "_"); }
+  function setNote(m) { var n = $("note"); n.textContent = m || ""; n.hidden = !m; }
+  function normalize(d) {
+    var p = defaults();
+    if (!d) return p;
+    p.xp = +d.xp || 0; p.rounds = +d.rounds || 0; p.best = +d.best || 0;
+    p.stats = (d.stats && typeof d.stats === "object") ? d.stats : {};
+    p.custom = Array.isArray(d.custom) ? d.custom.filter(function (c) { return c && typeof c.en === "string" && typeof c.ru === "string"; }) : [];
+    p.dir = d.dir === "ru" ? "ru" : "en";
+    p.lessons = (d.lessons && typeof d.lessons === "object") ? d.lessons : {};
+    p.nick = typeof d.nick === "string" ? d.nick.slice(0, 20) : "";
+    return p;
+  }
+  function allWords() {
+    var seen = {}, out = [];
+    BASE.concat(LESSON_WORDS).forEach(function (w) { var k = w.en.toLowerCase(); if (seen[k]) return; seen[k] = true; out.push(w); });
+    return out.concat(profile.custom.map(function (c) { return { en: c.en, ru: c.ru, lvl: 3 }; }));
+  }
+  function poolFor(s) {
+    var a = allWords();
+    if (s === "all") return a;
+    if (s === "custom") return a.filter(function (w) { return w.lvl === 3; });
+    return a.filter(function (w) { return w.lvl === +s; });
+  }
+  function stat(w) { return profile.stats[wkey(w.en)] || { ok: 0, bad: 0 }; }
+  function mastered(w) { var s = stat(w); return s.ok >= 3 && s.ok > s.bad; }
+
+  // ---------- storage ----------
+  function saveProfile() {
+    if (mode === "db" && dbRef) {
+      var body = JSON.parse(JSON.stringify(profile));
+      profQueue = profQueue.then(function () { return dbRef.doc("data/users/" + uid + "/profile").set(body); })
+        .catch(function () { setNote("Не удалось сохранить прогресс. Проверьте соединение."); });
+    } else { try { localStorage.setItem(LS_KEY, JSON.stringify(profile)); } catch (e) {} }
+  }
+  // Without a signed-in account and storage access the site stays closed.
+  function startLocal() {
+    mode = "blocked"; ready = false;
+    renderGate("blocked");
+  }
+
+  // ---------- account gate ----------
+  var authed = false, gateState = "";
+  function renderGate(state) {
+    if (state === gateState && state !== "blocked") return;
+    gateState = state;
+    var g = $("gate"); g.textContent = "";
+    g.appendChild(el("div", "label", "Словарный спринт"));
+    if (state === "loading") { g.appendChild(el("h2", null, "Проверяем аккаунт…")); return; }
+    if (state === "blocked") {
+      g.appendChild(el("h2", null, "Вход закрыт"));
+      g.appendChild(el("p", null, "Чтобы войти, нужен аккаунт Claude и доступ к хранилищу сайта. Войдите в свой аккаунт и откройте страницу заново."));
+      g.appendChild(el("p", "hint", "Если вход не получается, попросите владельца сайта дать вам доступ уровня Contributor в меню «Поделиться»."));
+      return;
+    }
+    if (state === "register") {
+      g.appendChild(el("h2", null, "Как вас зовут?"));
+      g.appendChild(el("p", null, "Придумайте ник. Прогресс сохраняется на этом устройстве."));
+      var form = el("form", "row");
+      var inp = el("input"); inp.type = "text"; inp.id = "nick-input"; inp.maxLength = 20;
+      inp.placeholder = "Ваш ник"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Ник");
+      var btn = el("button", "btn", "Начать"); btn.type = "submit";
+      form.appendChild(inp); form.appendChild(btn); g.appendChild(form);
+      var err = el("p", "err"); err.hidden = true; g.appendChild(err);
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nick = inp.value.replace(/\s+/g, " ").trim();
+        if (!/^[\p{L}\p{N} _.-]{2,20}$/u.test(nick)) {
+          err.textContent = "Ник: от 2 до 20 символов. Можно буквы, цифры, пробел, точку, дефис и подчёркивание.";
+          err.hidden = false; return;
+        }
+        btn.disabled = true; err.hidden = true;
+        createAccount(nick).then(enterApp).catch(function () {
+          btn.disabled = false;
+          err.textContent = mode === "local" ? "Такой ник уже есть на этом устройстве." : "Не удалось создать аккаунт. Проверьте соединение.";
+          err.hidden = false;
+        });
+      });
+      return;
+    }
+    g.appendChild(el("h2", null, "С возвращением"));
+    g.appendChild(el("div", "gate-nick", profile.nick));
+    g.appendChild(el("p", "hint", "Нажмите «Войти», чтобы продолжить."));
+    var go = el("button", "btn big", "Войти"); go.type = "button";
+    go.addEventListener("click", enterApp);
+    g.appendChild(go);
+    if (mode === "local") {
+      var others = readOthers();
+      Object.keys(others).forEach(function (n) {
+        var b = el("button", "btn ghost", "Войти как " + n); b.type = "button";
+        b.addEventListener("click", function () { switchAccount(n); enterApp(); });
+        g.appendChild(b);
+      });
+      var nu = el("button", "btn ghost", "Создать новый аккаунт"); nu.type = "button";
+      nu.addEventListener("click", function () { switchAccount(""); renderGate("register"); });
+      g.appendChild(nu);
+    }
+  }
+  function readOthers() { try { return JSON.parse(localStorage.getItem(LS_KEY + "-others")) || {}; } catch (e) { return {}; } }
+  function switchAccount(nick) {
+    var others = readOthers(), next = others[nick];
+    if (profile.nick) others[profile.nick] = profile;
+    delete others[nick];
+    profile = next ? normalize(next) : defaults();
+    try { localStorage.setItem(LS_KEY + "-others", JSON.stringify(others)); } catch (e) {}
+    saveProfile();
+  }
+  function createAccount(nick) {
+    if (mode === "local" && readOthers()[nick]) return Promise.reject();
+    if (mode === "local") { profile.nick = nick; saveProfile(); return Promise.resolve(); }
+    var body = JSON.parse(JSON.stringify(profile)); body.nick = nick;
+    return dbRef.doc("data/users/" + uid + "/profile").set(body).then(function () { profile.nick = nick; });
+  }
+  function enterApp() {
+    authed = true; gateState = "";
+    document.body.classList.add("authed");
+    $("acct-name").textContent = profile.nick;
+    show("home");
+  }
+  function logout() {
+    if (R) { clearInterval(R.timer); clearTimeout(R.auto); R = null; }
+    L = null; saveProfile();
+    if (auth) { profQueue.then(function () { return auth.signOut(); }).then(function () { location.reload(); }); return; }
+    authed = false; gateState = "";
+    document.body.classList.remove("authed");
+    renderGate("login");
+  }
+
+  var auth = null;
+  var AUTH_ERRS = {
+    "auth/email-already-in-use": "Этот email уже зарегистрирован. Нажмите «Войти».",
+    "auth/invalid-email": "Проверьте email.",
+    "auth/weak-password": "Пароль должен быть не короче 6 символов.",
+    "auth/invalid-credential": "Неверный email или пароль.",
+    "auth/network-request-failed": "Нет соединения с интернетом."
+  };
+  function renderAuth() {
+    gateState = "auth";
+    var g = $("gate"); g.textContent = "";
+    g.appendChild(el("div", "label", "Словарный спринт"));
+    g.appendChild(el("h2", null, "Вход в аккаунт"));
+    var form = el("form", "row");
+    function field(type, ph, ac) { var i = el("input"); i.type = type; i.placeholder = ph; i.autocomplete = ac; i.required = true; i.setAttribute("aria-label", ph); form.appendChild(i); return i; }
+    var mail = field("email", "Email", "email"), pass = field("password", "Пароль", "current-password");
+    var inBtn = el("button", "btn", "Войти"); inBtn.type = "submit";
+    var upBtn = el("button", "btn ghost", "Создать аккаунт"); upBtn.type = "button";
+    var forgot = el("button", "btn ghost", "Забыли пароль?"); forgot.type = "button";
+    var msg = el("p", "err"); msg.hidden = true;
+    function say(t) { msg.textContent = t; msg.hidden = false; }
+    function fail(e) { say(AUTH_ERRS[e.code] || "Не получилось. Попробуйте ещё раз."); }
+    function run(p) { msg.hidden = true; p.catch(fail); }
+    form.addEventListener("submit", function (e) { e.preventDefault(); run(auth.signInWithEmailAndPassword(mail.value.trim(), pass.value)); });
+    upBtn.addEventListener("click", function () { if (form.reportValidity()) run(auth.createUserWithEmailAndPassword(mail.value.trim(), pass.value)); });
+    forgot.addEventListener("click", function () {
+      if (!mail.value.trim()) { say("Сначала впишите email."); return; }
+      auth.sendPasswordResetEmail(mail.value.trim()).then(function () { say("Если такой аккаунт есть, письмо для сброса отправлено."); }).catch(fail);
+    });
+    var gBtn = el("button", "btn big", "Войти через Google"); gBtn.type = "button";
+    gBtn.addEventListener("click", function () { run(auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())); });
+    form.appendChild(inBtn); form.appendChild(upBtn); form.appendChild(forgot);
+    g.appendChild(gBtn); g.appendChild(form); g.appendChild(msg);
+  }
+  function initCloud() {
+    firebase.initializeApp(window.FIREBASE_CONFIG);
+    auth = firebase.auth();
+    var db = firebase.firestore();
+    auth.onAuthStateChanged(function (user) {
+      if (!user) { renderAuth(); return; }
+      uid = user.uid; dbRef = db; mode = "db";
+      renderGate("loading");
+      db.doc("data/users/" + uid + "/profile").onSnapshot(function (snap) {
+        if (!snap.exists && snap.metadata.fromCache) return;
+        if (!snap.metadata.hasPendingWrites && screen !== "play") profile = normalize(snap.data());
+        ready = true; setNote("");
+        if (!authed) { if (profile.nick) enterApp(); else renderGate("register"); }
+        if (screen === "home") renderHome();
+        if (screen === "lessons") renderLessons();
+      }, function () { setNote("Нет доступа к базе. Проверьте правила Firestore."); });
+      subscribeLb();
+    });
+  }
+
+  function init() {
+    $("gen-card").hidden = true;
+    $("dl-card").hidden = false;
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+    if (window.firebase && window.FIREBASE_CONFIG && window.FIREBASE_CONFIG.apiKey) { initCloud(); return; }
+    mode = "local";
+    try { profile = normalize(JSON.parse(localStorage.getItem(LS_KEY))); } catch (e) { profile = defaults(); }
+    ready = true;
+    $("gen-card").hidden = true;
+    $("lb-card").hidden = true;
+    $("dl-card").hidden = false;
+    renderGate(profile.nick ? "login" : "register");
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
+
+  // ---------- leaderboard ----------
+  function subscribeLb() {
+    try {
+      dbRef.collection("leaderboard").orderBy("best", "desc").limit(10).onSnapshot(function (snap) {
+        $("lb-card").hidden = false;
+        drawLb(snap.docs.map(function (d) { var x = d.data() || {}; return { id: d.id, best: +x.best || 0, xp: +x.xp || 0, nick: typeof x.nick === "string" ? x.nick.slice(0, 20) : "" }; }));
+      }, function () { $("lb-card").hidden = true; });
+    } catch (e) { $("lb-card").hidden = true; }
+  }
+  function drawLb(rows) {
+    var ul = $("lb"); ul.textContent = "";
+    rows = rows.filter(function (r) { return r.best > 0; });
+    if (!rows.length) { ul.appendChild(el("li", null, "Пока никого. Сыграйте раунд, и вы будете первым.")); return; }
+    rows.forEach(function (r, i) {
+      var me = r.id === uid;
+      var li = el("li", me ? "me" : "");
+      li.appendChild(el("span", "rk", String(i + 1)));
+      li.appendChild(el("span", "nm", (r.nick || "Игрок") + (me ? " (вы)" : "")));
+      li.appendChild(el("span", "sc", r.best + " оч."));
+      ul.appendChild(li);
+    });
+  }
+  function pushLb() {
+    if (mode !== "db" || !dbRef || !lbWrite) return;
+    dbRef.doc("leaderboard/" + uid).set({ best: profile.best, xp: profile.xp, rounds: profile.rounds, nick: profile.nick, at: Date.now() })
+      .catch(function () { lbWrite = false; });
+  }
+
+  // ---------- home ----------
+  function levelInfo() {
+    var lvl = 1 + Math.floor(profile.xp / XP_PER_LEVEL);
+    return { lvl: lvl, name: RANKS[Math.min(lvl - 1, RANKS.length - 1)], into: profile.xp % XP_PER_LEVEL };
+  }
+  function renderHeader() {
+    var li = levelInfo();
+    $("lvl-name").textContent = "Ур. " + li.lvl + " · " + li.name;
+    $("lvl-xp").textContent = profile.xp + " XP";
+    $("lvl-bar").style.width = (li.into / XP_PER_LEVEL * 100) + "%";
+  }
+  function renderHome() {
+    renderHeader();
+    var chips = $("level-chips"); chips.textContent = "";
+    var opts = LEVEL_NAMES.map(function (n, i) { return [String(i), n]; })
+      .concat([["all", "Все слова"], ["custom", "Мои слова (" + profile.custom.length + ")"]]);
+    opts.forEach(function (o) {
+      var b = el("button", "chip", o[1]); b.type = "button";
+      b.setAttribute("aria-pressed", sel === o[0] ? "true" : "false");
+      b.addEventListener("click", function () { sel = o[0]; renderHome(); });
+      chips.appendChild(b);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-dir]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-dir") === profile.dir ? "true" : "false");
+    });
+    var all = allWords();
+    $("st-learned").textContent = all.filter(mastered).length + " из " + all.length;
+    $("st-rounds").textContent = profile.rounds;
+    $("st-best").textContent = profile.best;
+    var pool = poolFor(sel);
+    var st = $("start");
+    st.disabled = !ready || pool.length < 1;
+    st.textContent = !ready ? "Загрузка…" : (pool.length < 1 ? "В этом разделе пока нет слов" : "Начать раунд");
+  }
+
+  // ---------- round ----------
+  function pickWeighted(pool, n) {
+    var items = pool.map(function (w) {
+      var s = profile.stats[wkey(w.en)];
+      var wt = !s ? 2 : (s.bad > s.ok ? 3 : (mastered(w) ? 0.6 : 1.2));
+      return { w: w, wt: wt };
+    });
+    var out = [];
+    while (out.length < n && items.length) {
+      var sum = items.reduce(function (a, b) { return a + b.wt; }, 0), r = Math.random() * sum, k = 0;
+      for (; k < items.length - 1; k++) { r -= items[k].wt; if (r <= 0) break; }
+      out.push(items[k].w); items.splice(k, 1);
+    }
+    return out;
+  }
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function makeQuestion(w, pool, dir) {
+    var field = dir === "en" ? "ru" : "en";
+    var seen = {}; seen[w[field]] = true;
+    var cands = shuffle(pool.concat(allWords())).filter(function (x) { if (seen[x[field]]) return false; seen[x[field]] = true; return true; });
+    var opts = shuffle([{ text: w[field], ok: true }].concat(cands.slice(0, 3).map(function (x) { return { text: x[field], ok: false }; })));
+    return { w: w, dir: dir, opts: opts };
+  }
+  function startRound() {
+    var pool = poolFor(sel);
+    if (!ready || !pool.length) return;
+    var chosen = pickWeighted(pool, Math.min(ROUND_LEN, pool.length));
+    R = { qs: chosen.map(function (w) { return makeQuestion(w, pool, profile.dir); }), i: 0, score: 0, streak: 0, maxStreak: 0, right: 0, wrong: [], answered: false, t0: 0, timer: null, auto: null };
+    show("play");
+    showQuestion();
+  }
+  function show(name) {
+    screen = name;
+    ["home", "play", "result", "lessons", "lesson"].forEach(function (s) { $(s).hidden = s !== name; });
+    $("panels").hidden = name !== "home";
+    $("tabs").hidden = !(name === "home" || name === "lessons");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-tab") === name ? "true" : "false");
+    });
+    if (name === "home") renderHome();
+    if (name === "lessons") renderLessons();
+  }
+  function showQuestion() {
+    var q = R.qs[R.i];
+    R.answered = false;
+    clearTimeout(R.auto);
+    $("h-n").textContent = (R.i + 1) + " / " + R.qs.length;
+    $("h-score").textContent = R.score + " очков";
+    var sp = $("h-streak"); sp.hidden = R.streak < 2; sp.textContent = "серия ×" + R.streak;
+    $("q-dir").textContent = q.dir === "en" ? "Выберите перевод" : "Выберите английское слово";
+    $("q-word").textContent = q.dir === "en" ? q.w.en : q.w.ru;
+    var pr = document.querySelector(".prompt"); pr.classList.remove("flip"); void pr.offsetWidth; pr.classList.add("flip");
+    var box = $("opts"); box.textContent = "";
+    q.opts.forEach(function (o, idx) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "k", String(idx + 1)));
+      b.appendChild(el("span", "t", o.text));
+      b.addEventListener("click", function () { answer(idx); });
+      box.appendChild(b);
+    });
+    var fb = $("fb"); fb.textContent = ""; fb.className = "fb";
+    $("next").hidden = true;
+    R.t0 = Date.now();
+    var bar = $("timer-bar"), tm = $("timer");
+    bar.style.width = "100%"; tm.classList.remove("low");
+    clearInterval(R.timer);
+    R.timer = setInterval(function () {
+      var left = Math.max(0, TOTAL_MS - (Date.now() - R.t0));
+      bar.style.width = (left / TOTAL_MS * 100) + "%";
+      tm.classList.toggle("low", left < 4000);
+      if (left <= 0) answer(-1);
+    }, 100);
+  }
+  function answer(idx) {
+    if (!R || R.answered) return;
+    R.answered = true;
+    clearInterval(R.timer);
+    var q = R.qs[R.i], left = Math.max(0, TOTAL_MS - (Date.now() - R.t0));
+    var correctIdx = q.opts.findIndex(function (o) { return o.ok; });
+    var key = wkey(q.w.en), s = profile.stats[key] || { ok: 0, bad: 0 };
+    var btns = $("opts").children, fb = $("fb");
+    Array.prototype.forEach.call(btns, function (b) { b.disabled = true; });
+    btns[correctIdx].classList.add("ok");
+    var answerText = q.opts[correctIdx].text;
+    if (idx === correctIdx) {
+      var pts = Math.round((100 + Math.round(left / TOTAL_MS * 50)) * (1 + Math.min(R.streak, 10) * 0.1));
+      R.score += pts; R.streak++; R.right++; R.maxStreak = Math.max(R.maxStreak, R.streak);
+      s.ok++;
+      fb.textContent = "Верно! +" + pts; fb.className = "fb ok";
+      R.auto = setTimeout(nextQuestion, 900);
+    } else {
+      if (idx >= 0) btns[idx].classList.add("no");
+      R.streak = 0; s.bad++;
+      R.wrong.push(q.w);
+      fb.textContent = (idx < 0 ? "Время вышло. " : "Неверно. ") + q.w.en + " — " + q.w.ru; fb.className = "fb no";
+      var nx = $("next"); nx.hidden = false; nx.focus();
+    }
+    s.last = Date.now();
+    profile.stats[key] = s;
+    $("h-score").textContent = R.score + " очков";
+    var sp = $("h-streak"); sp.hidden = R.streak < 2; sp.textContent = "серия ×" + R.streak;
+  }
+  function nextQuestion() {
+    if (!R || !R.answered) return;
+    clearTimeout(R.auto);
+    if (R.i + 1 >= R.qs.length) { finishRound(); return; }
+    R.i++; showQuestion();
+  }
+  function finishRound() {
+    clearInterval(R.timer); clearTimeout(R.auto);
+    var gain = Math.round(R.score / 10), prevBest = profile.best;
+    profile.xp += gain; profile.rounds++;
+    var record = R.score > prevBest && R.score > 0;
+    if (record) profile.best = R.score;
+    saveProfile(); pushLb();
+    lastResult = { wrong: R.wrong.slice(), score: R.score, right: R.right, total: R.qs.length, gain: gain, maxStreak: R.maxStreak };
+    R = null;
+    renderHeader();
+    countUp($("r-score"), lastResult.score);
+    $("r-record").hidden = !record;
+    $("r-sub").textContent = "Верно " + lastResult.right + " из " + lastResult.total + ". Лучшая серия: " + lastResult.maxStreak + ". Опыт: +" + gain + " XP.";
+    var ul = $("r-mist"); ul.textContent = "";
+    lastResult.wrong.forEach(function (w) { var li = el("li"); li.appendChild(el("span", null, w.en)); li.appendChild(el("span", null, w.ru)); ul.appendChild(li); });
+    $("r-mist-wrap").hidden = !lastResult.wrong.length;
+    if (!lastResult.wrong.length) $("r-sub").textContent += " Без ошибок.";
+    $("explain-btn").hidden = !(sampleFn && lastResult.wrong.length);
+    $("stop-btn").hidden = true;
+    $("r-explain").hidden = true; $("r-explain").textContent = ""; $("r-explain-status").textContent = "";
+    show("result");
+  }
+
+  // ---------- Claude: explain mistakes ----------
+  var ERRS = {
+    not_granted: "Доступ к Claude не разрешён. Вы можете разрешить его при следующей попытке.",
+    sampling_disabled: "Claude недоступен для этого аккаунта.",
+    rate_limited: "Слишком много запросов. Попробуйте чуть позже.",
+    upstream_error: "Не получилось связаться с Claude. Попробуйте ещё раз.",
+    invalid_json: "Ответ пришёл в неожиданном виде. Попробуйте ещё раз."
+  };
+  function errText(e) { return (e && ERRS[e.code]) || "Что-то пошло не так. Попробуйте ещё раз."; }
+
+  async function explain() {
+    if (!sampleFn || !lastResult || !lastResult.wrong.length) return;
+    var list = lastResult.wrong.map(function (w) { return w.en + " — " + w.ru; }).join("\n");
+    var out = $("r-explain"), st = $("r-explain-status");
+    explainCtl = new AbortController();
+    out.hidden = false; out.textContent = ""; st.textContent = "Claude думает…";
+    $("explain-btn").hidden = true; $("stop-btn").hidden = false;
+    try {
+      await sampleFn("Ты преподаватель английского для русскоязычного ученика. Он ошибся в этих словах:\n" + list +
+        "\n\nДля каждого слова дай короткую ассоциацию для запоминания и один простой пример предложения на английском с переводом на русский. Пиши по-русски, без markdown и без звёздочек. Каждое слово начинай с новой строки и пустой строкой отделяй от следующего.",
+        { signal: explainCtl.signal, onText: function (u) { out.textContent = u.text; st.textContent = ""; } });
+      st.textContent = "";
+    } catch (e) {
+      if (e && e.text) out.textContent = e.text; else out.hidden = !out.textContent;
+      st.textContent = (e && e.code === "cancelled") ? "" : errText(e);
+    } finally {
+      $("stop-btn").hidden = true; $("explain-btn").hidden = false; explainCtl = null;
+    }
+  }
+
+  // ---------- Claude: new words ----------
+  async function generate(topic) {
+    var st = $("gen-status"), btn = $("gen-btn");
+    btn.disabled = true; st.textContent = "Claude подбирает слова…";
+    try {
+      var lvlName = ["0", "1", "2"].indexOf(sel) >= 0 ? LEVEL_NAMES[+sel].toLowerCase() : "средний";
+      var arr = await sampleFn.json("Придумай 8 английских слов по теме «" + topic + "» для ученика, уровень: " + lvlName +
+        ". Ответь только JSON-массивом объектов вида {\"en\":\"word\",\"ru\":\"перевод\"}. Перевод одним или двумя словами по-русски, слова без артиклей.", { modelTier: "quick" });
+      if (!Array.isArray(arr)) throw { code: "invalid_json" };
+      var have = {}; allWords().forEach(function (w) { have[w.en.toLowerCase()] = true; });
+      var added = 0;
+      arr.forEach(function (x) {
+        if (!x || typeof x.en !== "string" || typeof x.ru !== "string") return;
+        var en = x.en.trim().slice(0, 40), ru = x.ru.trim().slice(0, 40);
+        if (!en || !ru || have[en.toLowerCase()] || profile.custom.length >= 200) return;
+        have[en.toLowerCase()] = true; profile.custom.push({ en: en, ru: ru }); added++;
+      });
+      if (added) { saveProfile(); sel = "custom"; renderHome(); st.textContent = "Добавлено слов: " + added + ". Раздел «Мои слова» выбран."; }
+      else st.textContent = "Новых слов не нашлось. Попробуйте другую тему.";
+    } catch (e) { st.textContent = errText(e); }
+    finally { btn.disabled = false; }
+  }
+
+  // ---------- CSV ----------
+  function csvCell(s) { s = String(s); return '"' + s.replace(/"/g, '""') + '"'; }
+  async function downloadCsv() {
+    var st = $("dl-status");
+    var rows = [["Слово", "Перевод", "Верных ответов", "Ошибок"]].concat(allWords().map(function (w) { var s = stat(w); return [w.en, w.ru, s.ok, s.bad]; }));
+    var text = "﻿" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+    try { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" })); a.download = "slova.csv"; document.body.appendChild(a); a.click(); a.remove(); st.textContent = "Файл сохранён."; }
+    catch (e) { st.textContent = (e && e.code === "declined") ? "" : "Не удалось сохранить файл в этом окне."; }
+  }
+
+  // ---------- lessons ----------
+  var L = null;
+  var PASS_AT = 9;
+  var canSpeak = !!(window.speechSynthesis && window.SpeechSynthesisUtterance);
+  function lessonStars(id) { return (profile.lessons[id] || {}).stars || 0; }
+  function lessonOpen(i) { return i === 0 || lessonStars(LESSONS[i - 1].id) >= 1; }
+  function starsText(n) { return "★★★".slice(0, n) + "☆☆☆".slice(0, 3 - n); }
+  function speak(text) {
+    try { var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); } catch (e) {}
+  }
+  function blank(sentence, word) {
+    var i = sentence.toLowerCase().indexOf(word.toLowerCase());
+    return i < 0 ? sentence + " ____" : sentence.slice(0, i) + "____" + sentence.slice(i + word.length);
+  }
+
+  function renderLessons() {
+    renderHeader();
+    var box = $("lessons"); box.textContent = "";
+    var done = LESSONS.filter(function (l) { return lessonStars(l.id) >= 1; }).length;
+    var head = el("div", "lv-head");
+    head.appendChild(el("h2", null, "Уроки"));
+    head.appendChild(el("span", "hint", "Пройдено " + done + " из " + LESSONS.length));
+    box.appendChild(head);
+    var bar = el("div", "bar"), fill = el("i");
+    fill.style.width = (done / LESSONS.length * 100) + "%";
+    bar.appendChild(fill); box.appendChild(bar);
+    box.appendChild(el("p", "hint", "В каждом уроке сначала теория, потом проверка из 12 вопросов. Чтобы открыть следующий урок, ответьте верно минимум на " + PASS_AT + ". Первое прохождение даёт 150 XP, и вы быстрее растёте в уровне."));
+    LEVEL_NAMES.forEach(function (name, lv) {
+      var g = el("div", "group");
+      g.appendChild(el("span", "label", "Уровень: " + name.toLowerCase()));
+      var grid = el("div", "lesson-grid");
+      LESSONS.forEach(function (l, i) {
+        if (l.lvl !== lv) return;
+        var open = ready && lessonOpen(i);
+        var b = el("button", "lcard"); b.type = "button"; b.disabled = !open;
+        b.appendChild(el("span", "lnum", "Урок " + (i + 1)));
+        b.appendChild(el("span", "ltitle", l.title));
+        b.appendChild(el("span", "hint", l.sub));
+        b.appendChild(el("span", open ? "stars" : "hint", !ready ? "Загрузка…" : (open ? starsText(lessonStars(l.id)) : "Закрыт: пройдите предыдущий урок")));
+        b.addEventListener("click", function () { openLesson(i); });
+        grid.appendChild(b);
+      });
+      g.appendChild(grid); box.appendChild(g);
+    });
+  }
+
+  function openLesson(i) {
+    if (!ready || !lessonOpen(i)) return;
+    L = { i: i, lesson: LESSONS[i], phase: "study", qs: [], q: 0, right: 0, wrong: [], answered: false, optsEl: null, fbEl: null, nextEl: null };
+    show("lesson");
+    renderStudy();
+  }
+  function leaveLesson() {
+    if (L && L.phase === "quiz") saveProfile();
+    L = null; show("lessons");
+  }
+  function topBar(box, label, backText) {
+    var top = el("div", "lv-head");
+    var back = el("button", "btn ghost", backText); back.type = "button";
+    back.addEventListener("click", leaveLesson);
+    top.appendChild(back);
+    top.appendChild(el("span", "pill", label));
+    box.appendChild(top);
+  }
+
+  function renderStudy() {
+    var box = $("lesson"), l = L.lesson;
+    box.textContent = ""; L.phase = "study";
+    topBar(box, "Шаг 1 из 2: теория", "← К урокам");
+    box.appendChild(el("h2", null, "Урок " + (L.i + 1) + ". " + l.title));
+    box.appendChild(el("p", null, l.intro));
+    box.appendChild(el("div", "label", "Новые слова"));
+    var grid = el("div", "wgrid");
+    l.words.forEach(function (w) {
+      var c = el("div", "wcard");
+      var row = el("div", "wrow");
+      row.appendChild(el("span", "wen", w.en));
+      if (canSpeak) {
+        var sp = el("button", "speak", "Слушать"); sp.type = "button";
+        sp.setAttribute("aria-label", "Произнести слово " + w.en);
+        sp.addEventListener("click", function () { speak(w.en); });
+        row.appendChild(sp);
+      }
+      c.appendChild(row);
+      c.appendChild(el("div", "wru", w.ru));
+      c.appendChild(el("div", "ex", w.ex));
+      c.appendChild(el("div", "exru", w.exru));
+      grid.appendChild(c);
+    });
+    box.appendChild(grid);
+    var tip = el("div", "tipbox");
+    tip.appendChild(el("div", "label", "Запомните"));
+    tip.appendChild(el("p", null, l.tip));
+    box.appendChild(tip);
+    var rd = el("div", "readbox");
+    rd.appendChild(el("div", "label", "Читаем"));
+    var en = el("p", "rd-en", l.read.en);
+    rd.appendChild(en);
+    rd.appendChild(el("p", "hint", l.read.ru));
+    if (canSpeak) {
+      var rb = el("button", "btn ghost", "Прослушать текст"); rb.type = "button";
+      rb.addEventListener("click", function () { speak(l.read.en); });
+      rd.appendChild(rb);
+    }
+    box.appendChild(rd);
+    var go = el("button", "btn big", "Перейти к проверке"); go.type = "button";
+    go.addEventListener("click", startQuiz);
+    box.appendChild(go);
+  }
+
+  function buildQuiz(l) {
+    var qs = [];
+    l.words.forEach(function (w, idx) {
+      var dir = idx < 3 ? "en" : "ru", field = dir === "en" ? "ru" : "en";
+      var o1 = shuffle(l.words.filter(function (x) { return x !== w; })).slice(0, 3);
+      qs.push({ kind: "tr", w: w, label: dir === "en" ? "Выберите перевод" : "Выберите английское слово",
+        prompt: dir === "en" ? w.en : w.ru, sub: "",
+        opts: shuffle([{ text: w[field], ok: true }].concat(o1.map(function (x) { return { text: x[field], ok: false }; }))) });
+      var o2 = shuffle(l.words.filter(function (x) { return x !== w; })).slice(0, 3);
+      qs.push({ kind: "cz", w: w, label: "Вставьте пропущенное слово", prompt: blank(w.ex, w.en), sub: w.exru,
+        opts: shuffle([{ text: w.en, ok: true }].concat(o2.map(function (x) { return { text: x.en, ok: false }; }))) });
+    });
+    return shuffle(qs);
+  }
+  function startQuiz() {
+    L.qs = buildQuiz(L.lesson); L.q = 0; L.right = 0; L.wrong = [];
+    renderQuiz();
+  }
+  function renderQuiz() {
+    var box = $("lesson"), q = L.qs[L.q];
+    box.textContent = ""; L.phase = "quiz"; L.answered = false;
+    topBar(box, "Вопрос " + (L.q + 1) + " из " + L.qs.length, "Выйти");
+    var bar = el("div", "bar"), f = el("i");
+    f.style.width = (L.q / L.qs.length * 100) + "%";
+    bar.appendChild(f); box.appendChild(bar);
+    var pr = el("div", "prompt flip");
+    pr.appendChild(el("div", "dir", q.label));
+    pr.appendChild(el("div", q.kind === "cz" ? "word sent" : "word", q.prompt));
+    if (q.sub) pr.appendChild(el("div", "hint", q.sub));
+    box.appendChild(pr);
+    var opts = el("div", "opts");
+    q.opts.forEach(function (o, idx) {
+      var b = el("button", "opt"); b.type = "button";
+      b.appendChild(el("span", "k", String(idx + 1)));
+      b.appendChild(el("span", "t", o.text));
+      b.addEventListener("click", function () { lessonAnswer(idx); });
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    var fb = el("p", "fb"); fb.setAttribute("aria-live", "assertive"); box.appendChild(fb);
+    var nx = el("button", "btn", "Дальше"); nx.type = "button"; nx.hidden = true;
+    nx.addEventListener("click", lessonNext);
+    var foot = el("div", "foot"); foot.appendChild(el("span")); foot.appendChild(nx); box.appendChild(foot);
+    L.optsEl = opts; L.fbEl = fb; L.nextEl = nx;
+  }
+  function lessonAnswer(idx) {
+    if (!L || L.phase !== "quiz" || L.answered) return;
+    L.answered = true;
+    var q = L.qs[L.q], btns = L.optsEl.children;
+    var ci = q.opts.findIndex(function (o) { return o.ok; });
+    Array.prototype.forEach.call(btns, function (b) { b.disabled = true; });
+    btns[ci].classList.add("ok");
+    var key = wkey(q.w.en), s = profile.stats[key] || { ok: 0, bad: 0 };
+    if (idx === ci) {
+      L.right++; s.ok++;
+      L.fbEl.textContent = "Верно!" + (q.kind === "cz" ? " " + q.w.ex : ""); L.fbEl.className = "fb ok";
+    } else {
+      if (idx >= 0) btns[idx].classList.add("no");
+      s.bad++; L.wrong.push(q.w);
+      L.fbEl.textContent = "Неверно. " + q.w.en + " — " + q.w.ru; L.fbEl.className = "fb no";
+    }
+    s.last = Date.now(); profile.stats[key] = s;
+    L.nextEl.hidden = false;
+    L.nextEl.textContent = L.q + 1 >= L.qs.length ? "Показать итог" : "Дальше";
+    L.nextEl.focus();
+  }
+  function lessonNext() {
+    if (!L || !L.answered) return;
+    if (L.q + 1 >= L.qs.length) { finishLesson(); return; }
+    L.q++; renderQuiz();
+  }
+  function lessonKey(e) {
+    var a = document.activeElement;
+    if (a && a.tagName === "INPUT") return;
+    if (e.key >= "1" && e.key <= "4") { e.preventDefault(); lessonAnswer(+e.key - 1); }
+    else if ((e.key === "Enter" || e.key === " ") && L.answered && (!a || a.tagName !== "BUTTON")) { e.preventDefault(); lessonNext(); }
+  }
+  function finishLesson() {
+    var l = L.lesson, total = L.qs.length, right = L.right;
+    var passed = right >= PASS_AT;
+    var stars = right >= total - 1 ? 3 : (right >= total - 2 ? 2 : (passed ? 1 : 0));
+    var prev = profile.lessons[l.id] || { stars: 0, tries: 0 };
+    var before = levelInfo().lvl;
+    var first = passed && prev.stars < 1;
+    var gain = !passed ? 10 : (first ? 150 : (stars > prev.stars ? 60 : 20));
+    profile.xp += gain;
+    profile.lessons[l.id] = { stars: Math.max(prev.stars, stars), tries: (prev.tries || 0) + 1 };
+    saveProfile(); pushLb();
+    renderDone({ passed: passed, stars: stars, right: right, total: total, gain: gain, first: first, levelUp: levelInfo().lvl > before });
+  }
+  function renderDone(r) {
+    var box = $("lesson"); box.textContent = ""; L.phase = "done";
+    renderHeader();
+    if (r.levelUp) { var t = el("div"); t.appendChild(el("span", "tag", "Новый уровень: " + levelInfo().lvl + " · " + levelInfo().name)); box.appendChild(t); }
+    box.appendChild(el("div", "stars xl", starsText(r.stars)));
+    box.appendChild(el("div", "big", r.right + " из " + r.total));
+    box.appendChild(el("p", null, r.passed ? (r.first ? "Урок пройден. Следующий урок открыт." : "Урок пройден.") : "Нужно минимум " + PASS_AT + " верных ответов. Перечитайте теорию и попробуйте снова."));
+    box.appendChild(el("p", "hint", "Опыт: +" + r.gain + " XP"));
+    if (L.wrong.length) {
+      box.appendChild(el("div", "label", "Слова для повторения"));
+      var ul = el("ul", "mist"), seen = {};
+      L.wrong.forEach(function (w) {
+        if (seen[w.en]) return; seen[w.en] = true;
+        var li = el("li"); li.appendChild(el("span", null, w.en)); li.appendChild(el("span", null, w.ru)); ul.appendChild(li);
+      });
+      box.appendChild(ul);
+    }
+    var acts = el("div", "actions");
+    if (r.passed && L.i + 1 < LESSONS.length) {
+      var nx = el("button", "btn", "Следующий урок"); nx.type = "button";
+      nx.addEventListener("click", function () { openLesson(L.i + 1); });
+      acts.appendChild(nx);
+    }
+    var again = el("button", "btn ghost", r.passed ? "Пройти ещё раз" : "Перечитать теорию"); again.type = "button";
+    again.addEventListener("click", function () { if (r.passed) startQuiz(); else renderStudy(); });
+    acts.appendChild(again);
+    var back = el("button", "btn ghost", "К урокам"); back.type = "button";
+    back.addEventListener("click", leaveLesson);
+    acts.appendChild(back);
+    box.appendChild(acts);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-tab]"), function (b) {
+    b.addEventListener("click", function () { show(b.getAttribute("data-tab")); });
+  });
+
+  // ---------- events ----------
+  $("start").addEventListener("click", startRound);
+  $("again").addEventListener("click", startRound);
+  $("home-btn").addEventListener("click", function () { show("home"); });
+  $("logout").addEventListener("click", logout);
+  $("next").addEventListener("click", nextQuestion);
+  $("quit").addEventListener("click", function () {
+    if (!R) return;
+    clearInterval(R.timer); clearTimeout(R.auto);
+    var done = R.qs.slice(0, R.i + (R.answered ? 1 : 0));
+    R = null; saveProfile(); show("home");
+  });
+  $("explain-btn").addEventListener("click", explain);
+  $("stop-btn").addEventListener("click", function () { if (explainCtl) explainCtl.abort(); });
+  $("dl-btn").addEventListener("click", downloadCsv);
+  $("gen-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var t = $("gen-topic").value.trim();
+    if (!t || !sampleFn) return;
+    generate(t);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-dir]"), function (b) {
+    b.addEventListener("click", function () { profile.dir = b.getAttribute("data-dir"); saveProfile(); renderHome(); });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (screen === "lesson" && L && L.phase === "quiz") { lessonKey(e); return; }
+    if (screen !== "play" || !R) return;
+    var a = document.activeElement;
+    if (a && a.tagName === "INPUT") return;
+    if (e.key >= "1" && e.key <= "4") { e.preventDefault(); answer(+e.key - 1); }
+    else if ((e.key === "Enter" || e.key === " ") && R.answered && (!a || a.tagName !== "BUTTON")) { e.preventDefault(); nextQuestion(); }
+  });
+
+  function countUp(node, to) {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { node.textContent = to + " очков"; return; }
+    var t0 = Date.now(), d = 900;
+    var id = setInterval(function () {
+      var p = Math.min(1, (Date.now() - t0) / d);
+      node.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))) + " очков";
+      if (p >= 1) clearInterval(id);
+    }, 30);
+  }
+  var fine = window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (fine) {
+    var optsBox = $("opts");
+    optsBox.addEventListener("pointermove", function (e) {
+      var b = e.target.closest(".opt"); if (!b || b.disabled) return;
+      var r = b.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      b.style.setProperty("--ry", (x * 14) + "deg"); b.style.setProperty("--rx", (-y * 14) + "deg");
+    });
+    optsBox.addEventListener("pointerout", function (e) {
+      var b = e.target.closest(".opt"); if (b) { b.style.removeProperty("--rx"); b.style.removeProperty("--ry"); }
+    });
+  }
+
+  init();
+})();
+</script>
+
+</body></html>
